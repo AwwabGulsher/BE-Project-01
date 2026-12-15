@@ -28,4 +28,5 @@ app.use("/api/auth",authRoutes)
 app.use(errorMiddleware)
 // next()
 
-export {app}
+export  default app  
+
