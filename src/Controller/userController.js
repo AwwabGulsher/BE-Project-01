@@ -55,7 +55,7 @@ const login = async(req,res,next)=>{
           
         }
      const matchedPassword = await bcrypt.compare(password,user.password);
-    console.log("kia mila.>>>>",matchedPassword);
+   //  console.log("kia mila.>>>>",matchedPassword);
     
       if (!matchedPassword) {
           throw new Error("invalid crential!!");

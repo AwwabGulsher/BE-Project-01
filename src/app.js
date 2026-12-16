@@ -13,15 +13,27 @@ app.use(express.json())
 
 app.use(cors())
 
-const PORT = 5000||process.env.PORT
-app.listen(PORT,()=>{
-   console.log("the server is runing on",PORT);
-    connectDB()
-})
 
-app.get("/",(req,res)=>{
-    res.send("Hey Awwab gulsher")
-})
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
+
+const PORT = 5000||process.env.PORT
+// app.listen(PORT,()=>{
+//    console.log("the server is runing on",PORT);
+//     connectDB()
+// })
+
+// app.get("/",(req,res)=>{
+//     res.send("Hey Awwab gulsher")
+// })
 
 
 //   users route //
