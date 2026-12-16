@@ -31,9 +31,9 @@ const PORT = 5000||process.env.PORT
 //     connectDB()
 // })
 
-// app.get("/",(req,res)=>{
-//     res.send("Hey Awwab gulsher")
-// })
+app.get("/",(req,res)=>{
+    res.send("Hey Awwab gulsher")
+})
 
 
 //   users route //
